@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PassForge | Secure Password Generator</title>
+  <script>
+    tailwind = { config: { darkMode: "class" } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="auth-shell">
+      <aside class="brand-side">
+        <div class="brand-bg"></div>
+        <div class="grid-overlay"></div>
+
+        <div class="brand-content">
+          <a class="brand-mark" href="#" aria-label="PassForge home">
+            <span class="brand-icon"><i data-lucide="shield-check"></i></span>
+            <span>PassForge</span>
+          </a>
+
+          <p class="eyebrow"><i data-lucide="lock-keyhole"></i> Authentication-ready security tooling</p>
+          <h1>Generate credentials that feel built for production.</h1>
+          <p class="brand-copy">
+            Create strong, readable passwords with live strength analysis, persistent preferences, and polished controls inspired by modern account flows.
+          </p>
+        </div>
+
+        <div class="brand-bottom">
+          <div class="security-illustration" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="vault-card glass">
+              <div class="vault-lock"><i data-lucide="key-round"></i></div>
+              <div class="vault-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-card glass">
+            <div class="metric-heading">
+              <span>Session Security</span>
+              <strong>Live</strong>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <b id="brandLength">16</b>
+                <span>Length</span>
+              </div>
+              <div>
+                <b id="brandTypes">4</b>
+                <span>Types</span>
+              </div>
+              <div>
+                <b id="brandScore">82</b>
+                <span>Score</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="form-side">
+        <div class="generator-card glass">
+          <header class="form-header">
+            <div>
+              <div class="mobile-brand">
+                <span class="brand-icon"><i data-lucide="shield-check"></i></span>
+                <span>PassForge</span>
+              </div>
+              <p class="form-kicker">Secure access</p>
+              <h2>Password Generator</h2>
+            </div>
+
+            <button id="themeToggle" type="button" class="icon-button theme-button" aria-label="Toggle dark mode">
+              <i data-lucide="moon" class="moon-icon"></i>
+              <i data-lucide="sun" class="sun-icon"></i>
+            </button>
+          </header>
+
+          <section id="passwordCard" class="password-card">
+            <label for="passwordOutput">Generated password</label>
+            <div class="password-row">
+              <input id="passwordOutput" class="password-field" readonly type="text" />
+              <button id="visibilityBtn" type="button" class="icon-button" aria-label="Hide password">
+                <i data-lucide="eye-off"></i>
+              </button>
+              <button id="copyBtn" type="button" class="copy-button" aria-label="Copy password">
+                <i data-lucide="copy"></i>
+              </button>
+            </div>
+
+            <div class="strength-area">
+              <div class="strength-meta">
+                <span id="strengthLabel">Strong</span>
+                <span id="strengthScore">82/100</span>
+              </div>
+              <div class="strength-track">
+                <div id="strengthBar" class="strength-bar strength-strong"></div>
+              </div>
+              <p id="suggestions"></p>
+            </div>
+          </section>
+
+          <form id="controls" class="controls">
+            <div class="control-card">
+              <div class="range-header">
+                <label for="length">Password length</label>
+                <span id="lengthValue">16</span>
+              </div>
+              <input id="length" name="length" type="range" min="6" max="32" value="16" />
+              <div class="range-scale">
+                <span>6</span>
+                <span>32</span>
+              </div>
+            </div>
+
+            <div class="option-grid">
+              <label class="option-card">
+                <span><i data-lucide="case-upper"></i>Uppercase</span>
+                <input class="toggle-input" data-option="uppercase" type="checkbox" checked />
+                <span class="toggle-track"><span class="toggle-dot"></span></span>
+              </label>
+
+              <label class="option-card">
+                <span><i data-lucide="case-lower"></i>Lowercase</span>
+                <input class="toggle-input" data-option="lowercase" type="checkbox" checked />
+                <span class="toggle-track"><span class="toggle-dot"></span></span>
+              </label>
+
+              <label class="option-card">
+                <span><i data-lucide="binary"></i>Numbers</span>
+                <input class="toggle-input" data-option="numbers" type="checkbox" checked />
+                <span class="toggle-track"><span class="toggle-dot"></span></span>
+              </label>
+
+              <label class="option-card">
+                <span><i data-lucide="asterisk"></i>Symbols</span>
+                <input class="toggle-input" data-option="symbols" type="checkbox" checked />
+                <span class="toggle-track"><span class="toggle-dot"></span></span>
+              </label>
+            </div>
+
+            <label class="option-card option-card-wide">
+              <span>
+                <span class="option-title"><i data-lucide="scan-eye"></i>Avoid ambiguous characters</span>
+                <small>Removes characters like O, 0, I, l, and 1.</small>
+              </span>
+              <input class="toggle-input" data-option="avoidAmbiguous" type="checkbox" />
+              <span class="toggle-track"><span class="toggle-dot"></span></span>
+            </label>
+
+            <button id="regenerateBtn" type="button" class="primary-button">
+              <i data-lucide="refresh-cw" class="regen-icon"></i>
+              Regenerate Password
+            </button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Password copied to clipboard</div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
